@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 from kauppa import Kauppa
 from tuote import Tuote
 
@@ -77,3 +77,58 @@ class TestKauppa(unittest.TestCase):
         self.kauppa.tilimaksu("pekka", "12345")
 
         self.pankki_mock.tilisiirto.assert_called_with("pekka", 42, "12345", "33333-44455", 5)
+
+    def test_aloita_asiointi_nollaa_edellisen_ostoksen_tiedot(self):
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(1)
+        self.kauppa.lisaa_koriin(3)
+        self.kauppa.tilimaksu("pekka", "12345")
+
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(1)
+        self.kauppa.tilimaksu("pekka", "12345")
+
+        self.assertEqual(
+            self.pankki_mock.tilisiirto.call_args_list,
+            [
+                call("pekka", 42, "12345", "33333-44455", 9),
+                call("pekka", 42, "12345", "33333-44455", 5),
+            ],
+        )
+
+
+    def test_uusi_viite_pyydetaan_jokaiseen_maksuun(self):
+        self.viitegeneraattori_mock.uusi.side_effect = [42, 43]
+
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(1)
+        self.kauppa.tilimaksu("pekka", "12345")
+
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(3)
+        self.kauppa.tilimaksu("pekka", "54321")
+
+        self.assertEqual(
+            self.viitegeneraattori_mock.uusi.call_args_list,
+            [call(), call()],
+        )
+        self.assertEqual(
+            self.pankki_mock.tilisiirto.call_args_list,
+            [
+                call("pekka", 42, "12345", "33333-44455", 5),
+                call("pekka", 43, "54321", "33333-44455", 4),
+            ],
+        )
+
+    def test_tuote_poistetaan_korista_ja_palautetaan_varastoon(self):
+        self.kauppa.aloita_asiointi()
+        self.kauppa.lisaa_koriin(1)
+        self.kauppa.poista_korista(1)
+        self.kauppa.tilimaksu("pekka", "12345")
+
+        self.varasto_mock.palauta_varastoon.assert_called_once_with(
+            Tuote(1, "maito", 5)
+        )
+        self.pankki_mock.tilisiirto.assert_called_once_with(
+            "pekka", 42, "12345", "33333-44455", 0
+        )
