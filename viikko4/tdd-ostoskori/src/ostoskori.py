@@ -16,7 +16,12 @@ class Ostoskori:
     def lisaa_tuote(self, lisattava: Tuote):
         self._hinta += lisattava.hinta()
         self._tavaroita += 1
-        self._ostokset.append(Ostos(lisattava))
+        for ostos in self._ostokset:
+            if ostos.tuotteen_nimi() == lisattava.nimi():
+                ostos.muuta_lukumaaraa(1)
+                break
+        else:
+            self._ostokset.append(Ostos(lisattava))
 
     def poista_tuote(self, poistettava: Tuote):
         pass
