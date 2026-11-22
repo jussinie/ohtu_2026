@@ -64,3 +64,12 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(leipa)
         self.kori.lisaa_tuote(leipa)
         self.assertEqual(self.kori.hinta(), 4)
+
+    def test_kahden_saman_tuotteen_lisaamisen_jalkeen_yksi_ostos_lukumaaralla_kaksi(self):
+        leipa = Tuote("Leipä", 2)
+        self.kori.lisaa_tuote(leipa)
+        self.kori.lisaa_tuote(leipa)
+        ostokset = self.kori.ostokset()
+        self.assertEqual(len(ostokset), 1)
+        self.assertEqual(ostokset[0].tuotteen_nimi(), leipa.nimi())
+        self.assertEqual(ostokset[0].lukumaara(), 2)
