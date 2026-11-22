@@ -73,3 +73,12 @@ class TestOstoskori(unittest.TestCase):
         self.assertEqual(len(ostokset), 1)
         self.assertEqual(ostokset[0].tuotteen_nimi(), leipa.nimi())
         self.assertEqual(ostokset[0].lukumaara(), 2)
+
+    def test_saman_tuotteen_poiston_jalkeen_ostos_lukumaara_yksi(self):
+        leipa = Tuote("Leipä", 2)
+        self.kori.lisaa_tuote(leipa)
+        self.kori.lisaa_tuote(leipa)
+        self.kori.poista_tuote(leipa)
+        ostokset = self.kori.ostokset()
+        self.assertEqual(len(ostokset), 1)
+        self.assertEqual(ostokset[0].lukumaara(), 1)
