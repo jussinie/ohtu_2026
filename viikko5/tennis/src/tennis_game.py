@@ -1,3 +1,10 @@
+POINT_NAMES = {
+    0: "Love",
+    1: "Fifteen",
+    2: "Thirty",
+    3: "Forty"
+}
+
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
@@ -31,23 +38,9 @@ class TennisGame:
         return score
 
     def player_has_less_than_four_points(self):
-        score = ""
-        for i in range(1, 3):
-            if i == 1:
-                player_score = self.player1_score
-            else:
-                score = score + "-"
-                player_score = self.player2_score
-
-            if player_score == 0:
-                score = score + "Love"
-            elif player_score == 1:
-                score = score + "Fifteen"
-            elif player_score == 2:
-                score = score + "Thirty"
-            elif player_score == 3:
-                score = score + "Forty"
-        return score
+        player1_score_name = POINT_NAMES[self.player1_score]
+        player2_score_name = POINT_NAMES[self.player2_score]
+        return f"{player1_score_name}-{player2_score_name}"
 
     def player_has_reached_four_points(self):
         minus_result = self.player1_score - self.player2_score
