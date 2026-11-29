@@ -15,6 +15,9 @@ class TennisGame:
     def is_tied(self):
         return self.player1_score == self.player2_score
 
+    def is_advantage_or_win(self):
+        return self.player1_score >= 4 or self.player2_score >= 4
+
     def won_point(self, player_name):
         if player_name == self.player1_name:
             self.player1_score = self.player1_score + 1
@@ -24,8 +27,8 @@ class TennisGame:
     def get_score(self):
         if self.is_tied():
             return self.game_tied()
-        elif self.player1_score >= 4 or self.player2_score >= 4:
-            return self.player_has_reached_four_points()
+        elif self.is_advantage_or_win():
+            return self.advantage_or_win_score()
         else:
             return self.player_has_less_than_four_points()
 
@@ -39,14 +42,14 @@ class TennisGame:
         player2_score_name = POINT_NAMES[self.player2_score]
         return f"{player1_score_name}-{player2_score_name}"
 
-    def player_has_reached_four_points(self):
-        minus_result = self.player1_score - self.player2_score
+    def advantage_or_win_score(self):
+        point_difference = self.player1_score - self.player2_score
 
-        if minus_result == 1:
+        if point_difference == 1:
             score = f"Advantage {self.player1_name}"
-        elif minus_result == -1:
+        elif point_difference == -1:
             score = f"Advantage {self.player2_name}"
-        elif minus_result >= 2:
+        elif point_difference >= 2:
             score = f"Win for {self.player1_name}"
         else:
             score = f"Win for {self.player2_name}"
