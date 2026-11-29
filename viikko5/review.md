@@ -12,4 +12,4 @@ Copilot ei huomannut mitään, mutta se saattoi johtua VS Coden kautta työskent
 
 - Miltä Copilotin kommentit tuntuivat verrattuna siihen, että saman palautteen olisi antanut tiimikaveri? Mitä palautteen antamisessa kannattaa ottaa huomioon, kun katselmoijana on ihminen?
 Copilot tuntui hyvin lakoniselta työkaverilta, tai sellaiselta kollegalta, jolla ei ole aikaa kunnon katselmointiin ("No fixes needed"). Tämä tunne vahvistui varsinkin sen jälkeen, kun käytin toista mallia tuon tuloksen validointiin. 
-
+On hyvä muistaa, että kommentit näkyvät kaikille ja jos antaa palautetta koodin laadusta ihmiselle, pitäisi muistaa yleiset hyvät tavat palautteen antamisessa. Palaute olisi esimerkiksi tärkeää pitää koodissa, eikä käydä koodia kirjoittaneeseen henkilöön itseensä ja niin edelleen.
