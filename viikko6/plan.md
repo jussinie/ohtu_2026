@@ -5,5 +5,6 @@ Noudattiko agentti suunnitelmaa toteutusvaiheessa?
 Oliko agentin tuottama koodi ymmärrettävää ja rakenteeltaan selkeää?
 - Koodi oli ymmärrettävää, mutta aihepiirin ollessa uutta kyselin copilotilta koodista melko paljon, jotta ymmärsin mitä siinä tapahtuu. Yksi puute löytyi: agentti ei kytkenyt uutta toiminnallisuutta esimerkkikyselyn kautta index.py:n, vaan se ainoastaan testasi uutta koodia testien kautta. Jouduin ohjeistamaan index.py:n päivityksen, jotta kyselyitä voi ajaa sen kautta normaalisti. 
 Opitko tehtävässä jotain uutta?
-- Suunnittelumallit teoriana olivat uusia itselleni, joten koko aihe oli uuden opettelemista. Toki refaktorointi ja koodin laadun parantaminen oli tuttua, mutta tällaiset nimetyt suunnittelumallit eivät. Erityisesti Builder-mallia tuli tutkittua ja tankattua yhdessä agentin kanssa. 
+- Suunnittelumallit teoriana olivat uusia itselleni, joten koko aihe oli uuden opettelemista. Toki refaktorointi ja koodin laadun parantaminen oli tuttua, mutta tällaiset nimetyt suunnittelumallit eivät. Erityisesti Builder-mallia tuli tutkittua ja tankattua yhdessä agentin kanssa. Olen tehnyt koodauksen perusopintoni Javalla jo jonkin aikaa sitten, joten tässä tehtävässä sai myös hyvin käytyä läpi Pythonin perusasioita, kun koodia muokattiin näiden suunnitteluperiaatteiden mukaiseksi. 
+
 
