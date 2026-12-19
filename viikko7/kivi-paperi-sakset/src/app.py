@@ -1,8 +1,9 @@
+import hmac
 import os
 import secrets
 import signal
 import threading
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import abort, Flask, redirect, render_template, request, session, url_for
 from pelitehdas import Pelitehdas
 
 PELIMOODIT = {
@@ -27,6 +28,26 @@ def create_app(pysayta=None):
     app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     pelit = {}
     sammutus_funktio = pysayta or _pysayta_prosessi
+
+    def csrf_token():
+        if "csrf_token" not in session:
+            session["csrf_token"] = secrets.token_urlsafe(32)
+        return session["csrf_token"]
+
+    @app.context_processor
+    def csrf_context():
+        return {"csrf_token": csrf_token}
+
+    @app.before_request
+    def tarkista_csrf():
+        if request.method != "POST":
+            return None
+
+        pyynnon_token = request.form.get("csrf_token", "")
+        istunnon_token = session.get("csrf_token", "")
+        if not pyynnon_token or not hmac.compare_digest(pyynnon_token, istunnon_token):
+            abort(403)
+        return None
 
     def hae_pelitila():
         peli_id = session.get("peli_id")

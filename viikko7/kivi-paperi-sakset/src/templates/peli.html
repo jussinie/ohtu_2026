@@ -48,6 +48,7 @@
 
   <div class="actions">
     <form method="post" action="{{ url_for('uusi_peli') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="primary-button">Pelaa uudelleen</button>
     </form>
     <a href="{{ url_for('etusivu') }}" class="secondary-button">Palaa valikkoon</a>
@@ -66,6 +67,7 @@
   </div>
 
   <form method="post" action="{{ url_for('tee_siirto') }}" class="move-buttons">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit" name="siirto" value="k" class="move-button">Kivi</button>
     <button type="submit" name="siirto" value="p" class="move-button">Paperi</button>
     <button type="submit" name="siirto" value="s" class="move-button">Sakset</button>
@@ -73,6 +75,7 @@
 
   <div class="actions">
     <form method="post" action="{{ url_for('lopeta_peli') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="secondary-button">Lopeta peli</button>
     </form>
   </div>

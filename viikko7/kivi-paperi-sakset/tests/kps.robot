@@ -81,8 +81,9 @@ Invalid Move Returns Bad Request And Preserves Score
     Play Move    Sakset
     Score Should Be    1    0    0
 
+    ${csrf_token}=    Get Attribute    form.move-buttons input[name="csrf_token"]    value
     ${headers}=    Create Dictionary    Content-Type=application/x-www-form-urlencoded
-    ${response}=    Http    /siirto    method=POST    body=siirto=x    headers=${headers}
+    ${response}=    Http    /siirto    method=POST    body=csrf_token=${csrf_token}&siirto=x    headers=${headers}
     Should Be Equal As Integers    ${response}[status]    400
     Should Contain    ${response}[body]    Virheellinen siirto!
 
@@ -90,10 +91,16 @@ Invalid Move Returns Bad Request And Preserves Score
     Score Should Be    1    0    0
 
 Invalid Mode Returns Bad Request
+    ${csrf_token}=    Get Attribute    form.mode-list input[name="csrf_token"]    value
     ${headers}=    Create Dictionary    Content-Type=application/x-www-form-urlencoded
-    ${response}=    Http    /aloita    method=POST    body=pelimoodi=z    headers=${headers}
+    ${response}=    Http    /aloita    method=POST    body=csrf_token=${csrf_token}&pelimoodi=z    headers=${headers}
     Should Be Equal As Integers    ${response}[status]    400
     Should Contain    ${response}[body]    Virheellinen pelimuoto
+
+Invalid Csrf Token Is Forbidden
+    ${headers}=    Create Dictionary    Content-Type=application/x-www-form-urlencoded
+    ${response}=    Http    /aloita    method=POST    body=csrf_token=virheellinen&pelimoodi=a    headers=${headers}
+    Should Be Equal As Integers    ${response}[status]    403
 
 Game Ends At Three Wins With At Least Two Win Lead
     Start Game Mode    Ihmistä vastaan

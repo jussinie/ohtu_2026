@@ -10,6 +10,7 @@
   {% endif %}
 
   <form method="post" action="{{ url_for('aloita_peli') }}" class="mode-list">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit" name="pelimoodi" value="a" class="mode-button">
       <span class="mode-title">Ihmistä vastaan</span>
       <span class="mode-desc">Kaksinpeli vuorotellen samalla laitteella</span>
@@ -28,6 +29,7 @@
 
   <div class="menu-footer">
     <form method="post" action="{{ url_for('sulje_sovellus') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="danger-button">Sulje sovellus</button>
     </form>
   </div>
