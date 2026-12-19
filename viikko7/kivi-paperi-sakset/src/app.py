@@ -1,5 +1,7 @@
 import os
 import secrets
+import signal
+import threading
 from flask import Flask, redirect, render_template, request, session, url_for
 from pelitehdas import Pelitehdas
 
@@ -16,10 +18,15 @@ SIIRTOJEN_NIMET = {
 }
 
 
-def create_app():
+def _pysayta_prosessi():
+    os.kill(os.getpid(), signal.SIGINT)
+
+
+def create_app(pysayta=None):
     app = Flask(__name__)
     app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     pelit = {}
+    sammutus_funktio = pysayta or _pysayta_prosessi
 
     def hae_pelitila():
         peli_id = session.get("peli_id")
@@ -62,6 +69,7 @@ def create_app():
                 tuomari=peli.tuomari,
                 viimeisin=viimeisin,
                 peli_ohi=peli.peli_ohi,
+                voittaja=peli.voittaja(),
                 virhe=virhe,
             ),
             status,
@@ -142,6 +150,11 @@ def create_app():
 
         luo_uusi_pelitila(tila["pelimoodi"])
         return redirect(url_for("peli_nakyma"))
+
+    @app.post("/sulje")
+    def sulje_sovellus():
+        threading.Timer(0.2, sammutus_funktio).start()
+        return render_template("suljettu.html")
 
     return app
 

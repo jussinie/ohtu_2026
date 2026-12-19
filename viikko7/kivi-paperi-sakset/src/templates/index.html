@@ -25,5 +25,11 @@
       <span class="mode-desc">Siirtojasi muistava ja ennustava tekoäly</span>
     </button>
   </form>
+
+  <div class="menu-footer">
+    <form method="post" action="{{ url_for('sulje_sovellus') }}">
+      <button type="submit" class="danger-button">Sulje sovellus</button>
+    </form>
+  </div>
 </section>
 {% endblock %}

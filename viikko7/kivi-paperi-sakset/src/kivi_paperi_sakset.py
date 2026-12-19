@@ -3,6 +3,7 @@ from tuomari import Tuomari
 
 class KiviPaperiSakset:
     SALLITUT_SIIRROT = ("k", "p", "s")
+    VOITTORAJA = 5
 
     def __init__(self):
         self.tuomari = Tuomari()
@@ -24,6 +25,8 @@ class KiviPaperiSakset:
         while self._onko_ok_siirto(ekan_siirto) and self._onko_ok_siirto(tokan_siirto):
             self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(self.tuomari)
+            if self._onko_voittaja_selvilla():
+                break
             ekan_siirto = self._ensimmaisen_siirto()
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 
@@ -43,7 +46,22 @@ class KiviPaperiSakset:
 
         self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
         self.viimeisin_kierros = (ekan_siirto, tokan_siirto)
+        if self._onko_voittaja_selvilla():
+            self.peli_ohi = True
         return True
+
+    def voittaja(self):
+        if not self._onko_voittaja_selvilla():
+            return None
+        if self.tuomari.ekan_pisteet > self.tuomari.tokan_pisteet:
+            return 1
+        return 2
+
+    def _onko_voittaja_selvilla(self):
+        return (
+            self.tuomari.ekan_pisteet >= self.VOITTORAJA
+            or self.tuomari.tokan_pisteet >= self.VOITTORAJA
+        )
 
     def lopeta(self):
         self.peli_ohi = True

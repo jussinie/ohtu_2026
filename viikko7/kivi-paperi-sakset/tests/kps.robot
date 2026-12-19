@@ -94,3 +94,45 @@ Invalid Mode Returns Bad Request
     ${response}=    Http    /aloita    method=POST    body=pelimoodi=z    headers=${headers}
     Should Be Equal As Integers    ${response}[status]    400
     Should Contain    ${response}[body]    Virheellinen pelimuoto
+
+Game Ends When Player 1 Reaches Five Wins
+    Start Game Mode    Ihmistä vastaan
+
+    Play PvP Round    Kivi    Kivi
+    FOR    ${i}    IN RANGE    4
+        Play PvP Round    Kivi    Sakset
+    END
+    Score Should Be    4    1    0
+    Get Element Count    id=peli-ohi    ==    0
+    Get Element Count    button.move-button    ==    3
+
+    Play PvP Round    Kivi    Sakset
+    Score Should Be    5    1    0
+    Get Text    id=peli-ohi    contains    Pelaaja 1 voitti pelin!
+    Get Text    id=peli-ohi    contains    Lopputulos: 5 – 0 (Tasapelit: 1)
+    Get Element Count    button.move-button    ==    0
+
+Game Ends When Computer Reaches Five Wins
+    Start Game Mode    Tekoälyä vastaan
+
+    # Simple AI cycles: Paperi, Sakset, Kivi, Paperi, Sakset
+    Play Move    Kivi
+    Play Move    Paperi
+    Play Move    Sakset
+    Play Move    Kivi
+    Play Move    Paperi
+
+    Score Should Be    0    0    5
+    Get Text    id=peli-ohi    contains    Tietokone voitti pelin!
+    Get Text    id=peli-ohi    contains    Lopputulos: 0 – 5
+    Get Element Count    button.move-button    ==    0
+
+Exit Button On Main Menu Stops The Game Process
+    [Teardown]    Run Keywords    Stop Application    5003    AND    Close Current Session
+    Start Application    5003
+    Go To    http://127.0.0.1:5003
+    Click    button:has-text("Sulje sovellus")
+    Get Text    id=sovellus-suljettu    contains    Pelipalvelin on pysäytetty
+    Wait Until Application Stopped    5003
+
+

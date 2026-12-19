@@ -36,7 +36,13 @@
 
   {% if peli_ohi %}
   <div class="alert alert-info" id="peli-ohi">
-    <strong>Kiitos pelaamisesta!</strong>
+    {% if voittaja == 1 %}
+      <strong>Pelaaja 1 voitti pelin!</strong>
+    {% elif voittaja == 2 %}
+      <strong>{{ "Pelaaja 2" if on_kaksinpeli else "Tietokone" }} voitti pelin!</strong>
+    {% else %}
+      <strong>Kiitos pelaamisesta!</strong>
+    {% endif %}
     Lopputulos: {{ tuomari.ekan_pisteet }} – {{ tuomari.tokan_pisteet }} (Tasapelit: {{ tuomari.tasapelit }}).
   </div>
 
