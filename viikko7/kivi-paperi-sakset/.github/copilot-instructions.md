@@ -12,7 +12,7 @@ This is a Rock-Paper-Scissors (Kivi-Paperi-Sakset) Python application (Python 3.
 - Add dev/test dependencies: `uv add --dev <package>`
 - Run the CLI app: `uv run python src/index.py`
 - Run the web app: `uv run python src/app.py` (serves at `http://127.0.0.1:5001`, configurable via `PORT` env var)
-- Run tests (once added): `uv run robot ...` / `uv run pytest`
+- Run Robot Framework tests: `uv run robot tests` (automatically starts the web app on port `5002` and runs headless Chromium browser tests; on a fresh environment run `uv run rfbrowser init chromium` once first)
 
 ## Platform & Server Rules
 - This project is developed on **macOS**.
