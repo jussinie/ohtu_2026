@@ -95,36 +95,107 @@ Invalid Mode Returns Bad Request
     Should Be Equal As Integers    ${response}[status]    400
     Should Contain    ${response}[body]    Virheellinen pelimuoto
 
-Game Ends When Player 1 Reaches Five Wins
+Game Ends At Three Wins With At Least Two Win Lead
     Start Game Mode    Ihmistä vastaan
 
     Play PvP Round    Kivi    Kivi
-    FOR    ${i}    IN RANGE    4
-        Play PvP Round    Kivi    Sakset
-    END
-    Score Should Be    4    1    0
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Sakset
+    # 2-0 has a 2-win lead, but fewer than 3 wins -> game must continue
+    Score Should Be    2    1    0
     Get Element Count    id=peli-ohi    ==    0
     Get Element Count    button.move-button    ==    3
 
     Play PvP Round    Kivi    Sakset
-    Score Should Be    5    1    0
+    Score Should Be    3    1    0
     Get Text    id=peli-ohi    contains    Pelaaja 1 voitti pelin!
-    Get Text    id=peli-ohi    contains    Lopputulos: 5 – 0 (Tasapelit: 1)
+    Get Text    id=peli-ohi    contains    Lopputulos: 3 – 0 (Tasapelit: 1)
     Get Element Count    button.move-button    ==    0
 
-Game Ends When Computer Reaches Five Wins
+Game Ends At Three To One
+    Start Game Mode    Ihmistä vastaan
+
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Paperi
+    Score Should Be    2    0    1
+    Get Element Count    id=peli-ohi    ==    0
+
+    Play PvP Round    Kivi    Sakset
+    Score Should Be    3    0    1
+    Get Text    id=peli-ohi    contains    Pelaaja 1 voitti pelin!
+    Get Text    id=peli-ohi    contains    Lopputulos: 3 – 1
+    Get Element Count    button.move-button    ==    0
+
+Game Continues Without Two Win Lead Until Player 1 Wins Five To Three
+    Start Game Mode    Ihmistä vastaan
+
+    # Reach 2-2
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Paperi
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Paperi
+    Score Should Be    2    0    2
+    Get Element Count    id=peli-ohi    ==    0
+
+    # 3-2: 3 wins, but only 1-win lead -> game must continue
+    Play PvP Round    Kivi    Sakset
+    Score Should Be    3    0    2
+    Get Element Count    id=peli-ohi    ==    0
+    Get Element Count    button.move-button    ==    3
+
+    # 3-3 -> still active
+    Play PvP Round    Kivi    Paperi
+    Score Should Be    3    0    3
+    Get Element Count    id=peli-ohi    ==    0
+
+    # 4-3 -> still active
+    Play PvP Round    Kivi    Sakset
+    Score Should Be    4    0    3
+    Get Element Count    id=peli-ohi    ==    0
+
+    # 5-3 -> 2-win lead -> Player 1 wins
+    Play PvP Round    Kivi    Sakset
+    Score Should Be    5    0    3
+    Get Text    id=peli-ohi    contains    Pelaaja 1 voitti pelin!
+    Get Text    id=peli-ohi    contains    Lopputulos: 5 – 3
+    Get Element Count    button.move-button    ==    0
+
+Game Continues At Two To Three And Ends When Player 2 Wins Two To Four
+    Start Game Mode    Ihmistä vastaan
+
+    # Reach 2-2
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Paperi
+    Play PvP Round    Kivi    Sakset
+    Play PvP Round    Kivi    Paperi
+
+    # 2-3: Player 2 has 3 wins, but only 1-win lead -> must continue
+    Play PvP Round    Kivi    Paperi
+    Score Should Be    2    0    3
+    Get Element Count    id=peli-ohi    ==    0
+    Get Element Count    button.move-button    ==    3
+
+    # 2-4: Player 2 gains 2-win lead -> Player 2 wins
+    Play PvP Round    Kivi    Paperi
+    Score Should Be    2    0    4
+    Get Text    id=peli-ohi    contains    Pelaaja 2 voitti pelin!
+    Get Text    id=peli-ohi    contains    Lopputulos: 2 – 4
+    Get Element Count    button.move-button    ==    0
+
+Game Ends When Computer Reaches Three Wins With Two Win Lead
     Start Game Mode    Tekoälyä vastaan
 
-    # Simple AI cycles: Paperi, Sakset, Kivi, Paperi, Sakset
+    # Simple AI cycles: Paperi, Sakset, Kivi
     Play Move    Kivi
     Play Move    Paperi
-    Play Move    Sakset
-    Play Move    Kivi
-    Play Move    Paperi
+    Score Should Be    0    0    2
+    Get Element Count    id=peli-ohi    ==    0
 
-    Score Should Be    0    0    5
+    Play Move    Sakset
+    Score Should Be    0    0    3
     Get Text    id=peli-ohi    contains    Tietokone voitti pelin!
-    Get Text    id=peli-ohi    contains    Lopputulos: 0 – 5
+    Get Text    id=peli-ohi    contains    Lopputulos: 0 – 3
     Get Element Count    button.move-button    ==    0
 
 Exit Button On Main Menu Stops The Game Process
