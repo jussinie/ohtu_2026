@@ -1,6 +1,6 @@
 **Päätyikö agentti toimivaan ratkaisuun, ja miten varmistuit siitä?** 
 
--Agentti päätyi mielestäni erittäin toimivaan ratkaisuun. Varmistuin siitä katselmoimalla koodia itse, ajamalle testit ja testaamalla peliä itse pelaamalla. 
+- Agentti päätyi mielestäni erittäin toimivaan ratkaisuun. Varmistuin siitä katselmoimalla koodia itse, ajamalle testit ja testaamalla peliä itse pelaamalla. 
 
 **Kuinka paljon jouduit ohjaamaan agenttia matkan varrella?**
 
@@ -10,7 +10,7 @@
 
 - Testit olivat päällisin puolin hyviä, mutta myös aukkoja löytyi erityisesti testien kattavuudessa. Esimerkiksi parannetun tekoälyn logiikkaa ei testattu. Mikäli ennustamislogiikka tai 10 siirron ikkuna olisivat rikki, testit menisivät silti läpi. Pelilogiikkaa ei myöskään yksikkötestattu.
 
-**Onko agentin tekemä koodi ymmärrettävää, ja miten agentti muutti edellisessä tehtävässä tekemääsi koodia?
+**Onko agentin tekemä koodi ymmärrettävää, ja miten agentti muutti edellisessä tehtävässä tekemääsi koodia?**
 
 - Koodi oli pääosin selkeää ja ymmärrettävää: vastuut oli jaettu siististi pelilogiikkaan, Flask-reitteihin ja HTML-templateihin, ja nimeäminen noudatti alkuperäisen koodin tyyliä. Ohjetiedoston ansiosta suurin osa edellisen tehtävän tiedostoista jäi koskemattomiksi.
 
