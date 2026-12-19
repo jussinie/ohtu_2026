@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h2>Valitse pelimuoto</h2>
+  <p class="subtitle">Valitse vastustaja ja aloita pelaaminen.</p>
+
+  {% if virhe %}
+  <div class="alert alert-error" role="alert">{{ virhe }}</div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('aloita_peli') }}" class="mode-list">
+    <button type="submit" name="pelimoodi" value="a" class="mode-button">
+      <span class="mode-title">Ihmistä vastaan</span>
+      <span class="mode-desc">Kaksinpeli vuorotellen samalla laitteella</span>
+    </button>
+
+    <button type="submit" name="pelimoodi" value="b" class="mode-button">
+      <span class="mode-title">Tekoälyä vastaan</span>
+      <span class="mode-desc">Yksinkertainen kiertävä tekoäly</span>
+    </button>
+
+    <button type="submit" name="pelimoodi" value="c" class="mode-button">
+      <span class="mode-title">Parannettua tekoälyä vastaan</span>
+      <span class="mode-desc">Siirtojasi muistava ja ennustava tekoäly</span>
+    </button>
+  </form>
+</section>
+{% endblock %}

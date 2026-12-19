@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="game-header">
+    <h2>{{ pelimoodi_nimi }}</h2>
+    <a href="{{ url_for('etusivu') }}" class="link-button">Vaihda pelimuotoa</a>
+  </div>
+
+  <div class="scoreboard" aria-label="Pelitilanne">
+    <div class="score-box">
+      <span class="score-label">Pelaaja 1</span>
+      <span class="score-value" id="ekan-pisteet">{{ tuomari.ekan_pisteet }}</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">Tasapelit</span>
+      <span class="score-value" id="tasapelit">{{ tuomari.tasapelit }}</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">{{ "Pelaaja 2" if on_kaksinpeli else "Tietokone" }}</span>
+      <span class="score-value" id="tokan-pisteet">{{ tuomari.tokan_pisteet }}</span>
+    </div>
+  </div>
+
+  {% if virhe %}
+  <div class="alert alert-error" role="alert">{{ virhe }}</div>
+  {% endif %}
+
+  {% if viimeisin %}
+  <div class="last-round" id="viimeisin-kierros">
+    <strong>Viimeisin kierros:</strong>
+    Pelaaja 1 valitsi <strong>{{ viimeisin.eka }}</strong>,
+    {{ "Pelaaja 2" if on_kaksinpeli else "Tietokone" }} valitsi <strong>{{ viimeisin.toka }}</strong>.
+  </div>
+  {% endif %}
+
+  {% if peli_ohi %}
+  <div class="alert alert-info" id="peli-ohi">
+    <strong>Kiitos pelaamisesta!</strong>
+    Lopputulos: {{ tuomari.ekan_pisteet }} – {{ tuomari.tokan_pisteet }} (Tasapelit: {{ tuomari.tasapelit }}).
+  </div>
+
+  <div class="actions">
+    <form method="post" action="{{ url_for('uusi_peli') }}">
+      <button type="submit" class="primary-button">Pelaa uudelleen</button>
+    </form>
+    <a href="{{ url_for('etusivu') }}" class="secondary-button">Palaa valikkoon</a>
+  </div>
+  {% else %}
+  <div class="turn-prompt">
+    {% if on_kaksinpeli %}
+      {% if odottaa_toista %}
+        <p><strong>Ensimmäinen pelaaja valitsi siirtonsa.</strong> Toisen pelaajan vuoro — valitse siirto:</p>
+      {% else %}
+        <p><strong>Ensimmäisen pelaajan vuoro</strong> — valitse siirto:</p>
+      {% endif %}
+    {% else %}
+      <p>Valitse siirtosi:</p>
+    {% endif %}
+  </div>
+
+  <form method="post" action="{{ url_for('tee_siirto') }}" class="move-buttons">
+    <button type="submit" name="siirto" value="k" class="move-button">Kivi</button>
+    <button type="submit" name="siirto" value="p" class="move-button">Paperi</button>
+    <button type="submit" name="siirto" value="s" class="move-button">Sakset</button>
+  </form>
+
+  <div class="actions">
+    <form method="post" action="{{ url_for('lopeta_peli') }}">
+      <button type="submit" class="secondary-button">Lopeta peli</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

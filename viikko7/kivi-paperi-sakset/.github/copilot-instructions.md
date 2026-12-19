@@ -11,6 +11,7 @@ This is a Rock-Paper-Scissors (Kivi-Paperi-Sakset) Python application (Python 3.
 - Add runtime dependencies: `uv add <package>`
 - Add dev/test dependencies: `uv add --dev <package>`
 - Run the CLI app: `uv run python src/index.py`
+- Run the web app: `uv run python src/app.py` (serves at `http://127.0.0.1:5001`, configurable via `PORT` env var)
 - Run tests (once added): `uv run robot ...` / `uv run pytest`
 
 ## Platform & Server Rules
@@ -26,6 +27,7 @@ This is a Rock-Paper-Scissors (Kivi-Paperi-Sakset) Python application (Python 3.
   - `kps_pelaaja_vs_pelaaja.py`, `kps_tekoaly.py`, `kps_parempi_tekoaly.py`: Concrete game modes.
   - `pelitehdas.py` (`Pelitehdas.luo_peli`): Factory for creating game instances.
   - `index.py`: CLI entry point.
+  - `app.py`, `templates/`, `static/style.css`: Flask web UI reusing `Pelitehdas` and `KiviPaperiSakset.pelaa_kierros()`.
 - Keep the existing CLI working, or refactor shared game logic cleanly so both CLI and web UI reuse the same core classes (`Tuomari`, `Tekoaly`, `TekoalyParannettu`, etc.) without duplicating rules or scoring.
 
 ## Coding & Design Conventions

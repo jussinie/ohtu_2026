@@ -1,20 +1,55 @@
 from tuomari import Tuomari
 
+
 class KiviPaperiSakset:
+    SALLITUT_SIIRROT = ("k", "p", "s")
+
+    def __init__(self):
+        self.tuomari = Tuomari()
+        self.viimeisin_kierros = None
+        self.peli_ohi = False
+
+    @property
+    def on_kaksinpeli(self):
+        return False
+
     def pelaa(self):
-        tuomari = Tuomari()
+        self.tuomari = Tuomari()
+        self.viimeisin_kierros = None
+        self.peli_ohi = False
 
         ekan_siirto = self._ensimmaisen_siirto()
         tokan_siirto = self._toisen_siirto(ekan_siirto)
 
         while self._onko_ok_siirto(ekan_siirto) and self._onko_ok_siirto(tokan_siirto):
-            tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
-            print(tuomari)
+            self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+            print(self.tuomari)
             ekan_siirto = self._ensimmaisen_siirto()
             tokan_siirto = self._toisen_siirto(ekan_siirto)
-        
+
+        self.peli_ohi = True
         print("Kiitos!")
-        print(tuomari)
+        print(self.tuomari)
+
+    def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
+        if self.peli_ohi or not self._onko_ok_siirto(ekan_siirto):
+            return False
+
+        if tokan_siirto is None:
+            tokan_siirto = self._valitse_toisen_siirto(ekan_siirto)
+
+        if not self._onko_ok_siirto(tokan_siirto):
+            return False
+
+        self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+        self.viimeisin_kierros = (ekan_siirto, tokan_siirto)
+        return True
+
+    def lopeta(self):
+        self.peli_ohi = True
+
+    def onko_ok_siirto(self, siirto):
+        return self._onko_ok_siirto(siirto)
 
     def _ensimmaisen_siirto(self):
         return input("Ensimmäisen pelaajan siirto: ")
@@ -23,5 +58,8 @@ class KiviPaperiSakset:
     def _toisen_siirto(self, ensimmaisen_siirto):
         raise Exception("Tämä metodi pitää korvata aliluokassa")
 
+    def _valitse_toisen_siirto(self, ensimmaisen_siirto):
+        raise Exception("Tämä metodi pitää korvata aliluokassa")
+
     def _onko_ok_siirto(self, siirto):
-        return siirto == "k" or siirto == "p" or siirto == "s"
+        return siirto in self.SALLITUT_SIIRROT
