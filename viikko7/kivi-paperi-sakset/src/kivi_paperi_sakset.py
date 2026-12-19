@@ -3,7 +3,7 @@ from tuomari import Tuomari
 
 class KiviPaperiSakset:
     SALLITUT_SIIRROT = ("k", "p", "s")
-    VOITTORAJA = 5
+    VOITTORAJA = 3
 
     def __init__(self):
         self.tuomari = Tuomari()
@@ -59,8 +59,8 @@ class KiviPaperiSakset:
 
     def _onko_voittaja_selvilla(self):
         return (
-            self.tuomari.ekan_pisteet >= self.VOITTORAJA
-            or self.tuomari.tokan_pisteet >= self.VOITTORAJA
+            self.tuomari.ekan_pisteet >= self.VOITTORAJA and self.tuomari.ekan_pisteet >= self.tuomari.tokan_pisteet + 2
+            or self.tuomari.tokan_pisteet >= self.VOITTORAJA and self.tuomari.tokan_pisteet >= self.tuomari.ekan_pisteet + 2
         )
 
     def lopeta(self):
