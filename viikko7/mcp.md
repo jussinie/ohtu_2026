@@ -1,0 +1,9 @@
+
+**Miten Playwright MCP -palvelimen käyttö sujui, ja löysikö agentti selaimella ongelmia?**
+Palvelimen käyttöönotto sujui melko mukavasti, vaikka alkuun yhteydessä oli "Browser is already in use" -ongelma. Varsinasia toiminnallisia vikoja ei käyttöliittymästä löytynyt. 
+
+**Ottiko agentti skillsin käyttöön ilman erillistä pyyntöä? Miten kuvauksen sanamuoto vaikutti siihen?**
+En ensin löytänyt skilliä oikeassa muodossa, mutta luulen olleeni väärässä workspacessa. Workspacen uudelleen avaamisen jälkeen skill oli käytettävissä ongelmitta. Agentti käytti skilliä ilman erillistä käskyä, mutta skillin kutsuminen eksplisiittisesti komennolla /ui-testaus toimi myös hyvin. Kuvaus on hyvä tehdä tarpeeksi selvästi siten, että mainitaan konkreettisesti, mitä halutaan testattavan. Näin kasvatetaan todennäköisyyttä, että agentti poimii juuri oikean skillin käyttöön sen kuvauksen perusteella.
+
+**Milloin käyttäisit skillsiä, milloin prompt-tiedostoa ja milloin ohjetiedostoa?**
+Käyttäisin skilliä kuten tässä tehtävässä harjoiteltiin, toistettaviin tehtäviin, joissa on oma työjärjestyksensä ja työkaluvalintansa. Hyvänä esimerkkinä toimii harjoiteltu Playwright-testaus. Prompt-tiedosto on kuin laihempi versio skillistä. Käytän sitä tilanteissa, joissa agentti tarvitsee ohjeita juuri käsillä olevan tehtävän tekemiseen. Jos ja kun tämä toiminta toistuu ja vakiintuu, sen voisi kirjoittaa skilliksi, jotta sitä voidaan sitten tehdä toistettavasti samalla tavalla. Ohjetiedosto sen sijaan vaikuttaa kaikkiin relevantteihin tehtäviin, joita repossa suoritetaan. Se siis ohjaa kaikkea toimintaa ja ladataan kontekstiin aina, kun agenttia kutsutaan. Siksi siinä pidetään mukana ainoastaan kaikista tärkeimmät käytänteet. Skillit ladataan sitten vain tarpeen mukaan. 
