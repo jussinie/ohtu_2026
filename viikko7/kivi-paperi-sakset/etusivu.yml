@@ -1,0 +1,16 @@
+- main [ref=e2]:
+  - heading "Kivi–Paperi–Sakset" [level=1] [ref=e4]
+  - generic [ref=e5]:
+    - heading "Valitse pelimuoto" [level=2] [ref=e6]
+    - paragraph [ref=e7]: Valitse vastustaja ja aloita pelaaminen.
+    - generic [ref=e8]:
+      - button "Ihmistä vastaan Kaksinpeli vuorotellen samalla laitteella" [ref=e9] [cursor=pointer]:
+        - generic [ref=e10]: Ihmistä vastaan
+        - generic [ref=e11]: Kaksinpeli vuorotellen samalla laitteella
+      - button "Tekoälyä vastaan Yksinkertainen kiertävä tekoäly" [ref=e12] [cursor=pointer]:
+        - generic [ref=e13]: Tekoälyä vastaan
+        - generic [ref=e14]: Yksinkertainen kiertävä tekoäly
+      - button "Parannettua tekoälyä vastaan Siirtojasi muistava ja ennustava tekoäly" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: Parannettua tekoälyä vastaan
+        - generic [ref=e17]: Siirtojasi muistava ja ennustava tekoäly
+    - button "Sulje sovellus" [ref=e20] [cursor=pointer]

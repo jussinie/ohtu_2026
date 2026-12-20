@@ -1,0 +1,32 @@
+- main [ref=f3e2]:
+  - heading "Kivi–Paperi–Sakset" [level=1] [ref=f3e4]
+  - generic [ref=f3e5]:
+    - generic [ref=f3e6]:
+      - heading "Ihmistä vastaan" [level=2] [ref=f3e7]
+      - link "Vaihda pelimuotoa" [ref=f3e8] [cursor=pointer]:
+        - /url: /
+    - generic "Pelitilanne" [ref=f3e9]:
+      - generic [ref=f3e10]:
+        - generic [ref=f3e11]: Pelaaja 1
+        - generic [ref=f3e12]: "1"
+      - generic [ref=f3e13]:
+        - generic [ref=f3e14]: Tasapelit
+        - generic [ref=f3e15]: "0"
+      - generic [ref=f3e16]:
+        - generic [ref=f3e17]: Pelaaja 2
+        - generic [ref=f3e18]: "0"
+    - generic [ref=f3e19]:
+      - strong [ref=f3e20]: "Viimeisin kierros:"
+      - text: Pelaaja 1 valitsi
+      - strong [ref=f3e21]: Kivi
+      - text: ", Pelaaja 2 valitsi"
+      - strong [ref=f3e22]: Sakset
+      - text: .
+    - paragraph [ref=f3e24]:
+      - strong [ref=f3e25]: Ensimmäisen pelaajan vuoro
+      - text: "— valitse siirto:"
+    - generic [ref=f3e26]:
+      - button "Kivi" [ref=f3e27] [cursor=pointer]
+      - button "Paperi" [ref=f3e28] [cursor=pointer]
+      - button "Sakset" [ref=f3e29] [cursor=pointer]
+    - button "Lopeta peli" [ref=f3e32] [cursor=pointer]
